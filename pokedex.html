@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Pokédex SENAI</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            background: #f0f0f0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 2px solid #ccc;
+            width: 200px;
+        }
+
+        img {
+            width: 120px;
+            height: 120px;
+        }
+
+        input {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #ef5350;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Minha Pokédex SENAI</h1>
+
+    <input type="text" id="campo-busca" placeholder="Nome ou ID...">
+    <button id="btn-buscar">Buscar</button>
+
+    <div id="resultado">
+    </div>
+
+    <script>
+        // 1- Implemente o JS
+        const btn = document.getElementById('btn-buscar');
+        btn.addEventListener('click', pesquisarPokemon);
+
+        function pesquisarPokemon() {
+
+            const resultado = document.getElementById('resultado');
+            const busca = document.getElementById('campo-busca').value.toLowerCase();
+            const url = `https://pokeapi.co/api/v2/pokemon/${busca}`;
+
+            fetch(url)
+                .then(res => {
+                    if (!res.ok) throw new Error("Não encontrado");
+                    return res.json();
+                })
+                .then(dados => {
+                    // Montando o HTML dentro da div usando Template String
+                    resultado.innerHTML = `
+                        <div class="card">
+                            <h3>${dados.name.toUpperCase()}</h3>
+                            <p>ID: #${dados.id}</p>
+                            <p>${dados.types[0].type.name}</p>
+                            <img src="${dados.sprites.front_default}" alt="${dados.name}">
+                        </div>
+                    `;
+                })
+                .catch(erro => {
+                    resultado.innerHTML = "<p style='color:red'>Pokémon não encontrado!</p>";
+                });
+        }
+
+    </script>
+</body>
+
+</html>
